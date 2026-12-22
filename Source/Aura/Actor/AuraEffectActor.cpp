@@ -31,8 +31,30 @@ void AAuraEffectActor::ApplyGameplayEffect(AActor* TargetActor, TSubclassOf<UGam
 
 void AAuraEffectActor::BeginOverlap(AActor* TargetActor)
 {
+	// 即时效果在开始重叠时应用
+	if (InstantEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnBeginOverlap)
+	{
+		ApplyGameplayEffect(TargetActor, InstantGameplayEffectClass);
+	}
+
+	// 持续时间效果在开始重叠时应用
+	if (DurationEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnBeginOverlap)
+	{
+		ApplyGameplayEffect(TargetActor, DurationGameplayEffectClass);
+	}
 }
 
 void AAuraEffectActor::EndOverlap(AActor* TargetActor)
 {
+	// 即时效果在结束重叠时应用
+	if (InstantEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
+	{
+		ApplyGameplayEffect(TargetActor, InstantGameplayEffectClass);
+	}
+
+	// 持续时间效果在结束重叠时应用
+	if (DurationEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
+	{
+		ApplyGameplayEffect(TargetActor, DurationGameplayEffectClass);
+	}
 }
