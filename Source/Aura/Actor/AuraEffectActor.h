@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "ActiveGameplayEffectHandle.h"
 #include "AuraEffectActor.generated.h"
 
 // 效果应用策略
@@ -74,4 +75,7 @@ protected:
 	// 无限效果移除策略
 	UPROPERTY(EditDefaultsOnly)
 	EEffectRemovalPolicy InfiniteEffectRemovalPolicy = EEffectRemovalPolicy::DoNotRemove;
+	// 待删除的激活游戏效果句柄
+	UPROPERTY()
+	TMap<FActiveGameplayEffectHandle, TObjectPtr<UAbilitySystemComponent>> ActiveGameplayEffectHandleMap;
 };
